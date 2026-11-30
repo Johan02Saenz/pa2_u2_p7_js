@@ -43,3 +43,18 @@ Anotaciones:
     @Column(name = "pedido_id") //Asociacion con la columna 
     @SequenceGenerator(name="pedido_seq",sequenceName ="pedido_seq_db",allocationSize = 1) //generador de secuencias para la primary key
     @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "pedido_seq")// genera la secuencia 
+
+Entity manager, interfaz que permite interacturar desde el repo hacia la bse de datos
+Algunos metodos/consultas ya escritos, listas para usar en un crud basico
+
+
+##Tipos de query:
+###1. JPQL (Java Persistence Query Languaje)
+Lenguaje de consulta orientado a objetos
+Realizar querys manipulando objetos
+
+        // Implementacion de la interfaz TypeQuery
+        // this.EntityManager.createQuery("Consulta JPQL", Clase con la que trabaja)
+
+###2. NativeQuery
+Evita la transformacion por ende no tiene un gran costo. se escribe en sql, uso exclusivo y orientado a consultas complejas para que su costo sea menor
