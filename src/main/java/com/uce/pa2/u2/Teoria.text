@@ -71,3 +71,6 @@ Se declara a nivel de entidad, mediante anotaciones.
         @NamedQuery(name = "Pedido.searchByNumber", query = "Select p from Pedido p WHERE p.numero = :numeroVariable"),
         @NamedQuery(name = "Pedido.searchByProduct", query = "Select p from Pedido p WHERE p.producto = :productVariable")
 }
+
+##4. NamedNativeQuery
+Declarar a nivel de entidad cambiando el jpql por un NativeQuery

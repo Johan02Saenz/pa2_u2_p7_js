@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -15,8 +17,14 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "Pedidos")
 @NamedQueries({
-@NamedQuery(name = "Pedido.searchByNumber", query = "Select p from Pedido p WHERE p.numero = :numeroVariable"),
-@NamedQuery(name = "Pedido.searchByProduct", query = "Select p from Pedido p WHERE p.producto = :productVariable")
+        @NamedQuery(name = "Pedido.searchByNumber", query = "Select p from Pedido p WHERE p.numero = :numeroVariable"),
+        @NamedQuery(name = "Pedido.searchByProduct", query = "Select p from Pedido p WHERE p.producto = :productVariable")
+})
+
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "Pedido.searchByNumberNamedNative", query = "Select * from Pedidos p WHERE p.pdd_numero = :numeroVariable", resultClass = Pedido.class),
+        @NamedNativeQuery(name = "Pedido.searchByProductNamedNative", query = "Select * from Pedidos p WHERE p.pdd_producto = :productVariable", resultClass = Pedido.class)
+
 })
 public class Pedido {
     @Id

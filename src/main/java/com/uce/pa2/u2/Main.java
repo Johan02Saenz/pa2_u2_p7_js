@@ -28,9 +28,9 @@ public class Main implements QuarkusApplication {
         p1.setNumero("abcdfd");
         
 
-        System.out.println(this.pedidoService.buscarPorNumeroNamed("abcdfd").get().toString());
+       // System.out.println(this.pedidoService.buscarPorNumeroNamedNative("abcdfd").get().toString());
         System.out.println("-----------------------------------------------------");
-        System.out.println(this.pedidoService.buscarPorProductoNamed("Audifonos Soundcore q11i").get().toString());
+        System.out.println(this.pedidoService.buscarPorProductoNamedNative("Audifonos Soundcore q11i").get().toString());
         return 0;
     }
 

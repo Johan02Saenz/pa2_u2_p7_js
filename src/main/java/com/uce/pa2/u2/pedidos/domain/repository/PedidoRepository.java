@@ -22,11 +22,15 @@ public interface PedidoRepository {
     public Optional<Pedido> readByNumberNative(String numero);
 
     public List<Pedido> readAllNative();
-    
+
     public Optional<Pedido> readByNumberNamed(String numero);
 
     public Optional<Pedido> readByProductNamed(String product);
 
-    //public List<Pedido> readAllNative();
-    
+    public Optional<Pedido> readByNumberNamedNative(String numero);
+
+    public Optional<Pedido> readByProductNamedNative(String product);
+
+    // public List<Pedido> readAllNative();
+
 }
