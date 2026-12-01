@@ -7,16 +7,22 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
-@Entity // indica que la class sera administrada por jakarta persisten API
-@Table(name = "Pedidos") // nombre de la tabla de DB
+@Entity
+@Table(name = "Pedidos")
+@NamedQueries({
+@NamedQuery(name = "Pedido.searchByNumber", query = "Select p from Pedido p WHERE p.numero = :numeroVariable"),
+@NamedQuery(name = "Pedido.searchByProduct", query = "Select p from Pedido p WHERE p.producto = :productVariable")
+})
 public class Pedido {
-    @Id // para decir que es la primary key
+    @Id
     @SequenceGenerator(name = "pedido_seq", sequenceName = "pedido_seq_db", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pedido_seq")
-    @Column(name = "pdd_id") // Asociacion con la columna
+    @Column(name = "pdd_id")
     private Integer id;
     @Column(name = "pdd_producto")
     private String producto;
@@ -88,6 +94,5 @@ public class Pedido {
         sb.append('}');
         return sb.toString();
     }
-
 
 }

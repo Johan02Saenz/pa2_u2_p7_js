@@ -40,12 +40,20 @@ public class PedidoService {
     public List<Pedido> buscarTodos() {
         return this.repo.readAll();
     }
-    
+
     public Optional<Pedido> buscarPorNumeroNative(String numero) {
         return this.repo.readByNumberNative(numero);
     }
+
     public List<Pedido> buscarTodosNative() {
         return this.repo.readAllNative();
     }
 
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.repo.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamed(String producto) {
+        return this.repo.readByProductNamed(producto);
+    }
 }

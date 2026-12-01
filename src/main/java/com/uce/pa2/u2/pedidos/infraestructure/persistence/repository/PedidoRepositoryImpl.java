@@ -49,7 +49,9 @@ public class PedidoRepositoryImpl implements PedidoRepository {
                 "SELECT p FROM Pedido p WHERE p.numero = :numeroVariable",
                 Pedido.class);
         query.setParameter("numeroVariable", numero);
-        return Optional.ofNullable(query.getSingleResult());
+        Pedido p = null;
+        p = query.getResultList().isEmpty() ? query.getResultList().get(0) : null;
+        return Optional.ofNullable(p);
     }
 
     @Override
@@ -61,18 +63,35 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     @Override
     public Optional<Pedido> readByNumberNative(String numero) {
         Query myquery = this.entityManager
-                .createNativeQuery("Select * from pedidos p WHERE p.pdd_numero=:numeroVariable",Pedido.class);
+                .createNativeQuery("Select * from pedidos p WHERE p.pdd_numero=:numeroVariable", Pedido.class);
         myquery.setParameter("numeroVariable", numero);
-        Pedido p =  (Pedido) myquery.getSingleResult();
-        
-        return Optional.ofNullable( p);
+        Pedido p = (Pedido) myquery.getSingleResult();
+
+        return Optional.ofNullable(p);
     }
 
     @Override
     public List<Pedido> readAllNative() {
-        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM pedidos");
-return myQuery.getResultList();
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM pedidos", Pedido.class);
+        return myQuery.getResultList();
 
     }
 
+    @Override
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        TypedQuery myQuery = this.entityManager.createNamedQuery("Pedido.searchByNumber", Pedido.class);
+        myQuery.setParameter("numeroVariable", numero);
+        Pedido p;
+        p = !myQuery.getResultList().isEmpty() ? (Pedido) myQuery.getResultList().get(0) : null;
+        return Optional.ofNullable(p);
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamed(String product) {
+        TypedQuery myQuery = this.entityManager.createNamedQuery("Pedido.searchByProduct", Pedido.class);
+        myQuery.setParameter("productVariable", product);
+        Pedido p;
+        p = !myQuery.getResultList().isEmpty() ? (Pedido) myQuery.getResultList().get(0) : null;
+        return Optional.ofNullable(p);
+    }
 }

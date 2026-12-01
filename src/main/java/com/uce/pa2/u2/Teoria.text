@@ -58,3 +58,16 @@ Realizar querys manipulando objetos
 
 ###2. NativeQuery
 Evita la transformacion por ende no tiene un gran costo. se escribe en sql, uso exclusivo y orientado a consultas complejas para que su costo sea menor
+// this.EntityManager.createNativeQuery("Consulta JPQL", Clase con la que trabaja)
+###3. Named Query 
+Carga la consulta cuando carga la entidad, las otras no lo hacen
+Darle un alias a un query para poderlo usar en distintas partes del codigo .
+Se declara a nivel de entidad, mediante anotaciones.
+    Anotacion a nivel de clase:
+    @NamedQuery(name="Alias convencion: Class.method", query = "Consulta en JPQL")
+
+    Para varios queries:
+    @NamedQueries{
+        @NamedQuery(name = "Pedido.searchByNumber", query = "Select p from Pedido p WHERE p.numero = :numeroVariable"),
+        @NamedQuery(name = "Pedido.searchByProduct", query = "Select p from Pedido p WHERE p.producto = :productVariable")
+}
