@@ -1,5 +1,6 @@
 package com.uce.pa2.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,6 +13,10 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class PedidoRepositoryImpl implements PedidoRepository {
@@ -97,12 +102,12 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public Optional<Pedido> readByNumberNamedNative(String numero) {
-       TypedQuery myQuery = this.entityManager.createNamedQuery("Pedido.searchByNumberNamedNative", Pedido.class);
+        TypedQuery myQuery = this.entityManager.createNamedQuery("Pedido.searchByNumberNamedNative", Pedido.class);
         myQuery.setParameter("numeroVariable", numero);
         Pedido p;
         p = !myQuery.getResultList().isEmpty() ? (Pedido) myQuery.getResultList().get(0) : null;
         return Optional.ofNullable(p);
- 
+
     }
 
     @Override
@@ -113,5 +118,52 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         p = !myQuery.getResultList().isEmpty() ? (Pedido) myQuery.getResultList().get(0) : null;
         return Optional.ofNullable(p);
     }
-    
+
+    @Override
+    public Optional<Pedido> readByNumberCriteria(String numeroParametro) {
+        // 1. Clase encargada de construir la consulta
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        // 2. definir el resultado de la consulta
+        CriteriaQuery<Pedido> myQuery = myBuilder.createQuery(Pedido.class);
+        // 3. Definir la tabla a la que se consultara
+        Root<Pedido> entidad = myQuery.from(Pedido.class);// trabaja con las clases
+        // 4. definimos las condiciones de la consulta
+        // cada condicion es un predicate que puede ser and u or
+        Predicate condicion = myBuilder.equal(entidad.get("numero"), numeroParametro);
+        // 5. definimos el select
+        myQuery.select(entidad).where(condicion);
+
+        // 6.ejecucion
+        TypedQuery<Pedido> query = this.entityManager.createQuery(myQuery);
+        Pedido p;
+        p = !query.getResultList().isEmpty() ? (Pedido) query.getResultList().get(0) : null;
+        return Optional.ofNullable(p);
+
+    }
+
+    @Override
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precio) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Pedido> myQuery = myBuilder.createQuery(Pedido.class);
+        Root<Pedido> entidad = myQuery.from(Pedido.class);
+        List<Predicate> condiciones = new ArrayList<>();
+        if (numero != null) {
+            Predicate condNumero = myBuilder.equal(entidad.get("numero"), numero);
+            condiciones.add(condNumero);
+        }
+        if (producto != null) {
+            Predicate condProducto = myBuilder.like(entidad.get("producto"), "%" + producto + "%");
+            condiciones.add(condProducto);
+        }
+        if (precio != null){
+        Predicate condPrecio = myBuilder.greaterThanOrEqualTo(entidad.get("precio"), precio);
+        condiciones.add(condPrecio);
+        }
+        myQuery.select(entidad).where(condiciones);
+
+        TypedQuery<Pedido> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
+
+    }
+
 }

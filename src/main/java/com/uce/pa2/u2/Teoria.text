@@ -74,3 +74,36 @@ Se declara a nivel de entidad, mediante anotaciones.
 
 ##4. NamedNativeQuery
 Declarar a nivel de entidad cambiando el jpql por un NativeQuery
+
+##5. Criteria Api query /criteria Query
+Permite construr querys dinamicos a partir del usos de clases, interfaces, metodos, sin escribir directamente el sql
+
+Se usa cuando se requiere un sql dinamico 
+
+- **Sql dinamicos:** dependiendo una condicion se busca por uno u otro parametro
+
+proprociona metodos que permiten construir el sql
+
+Como se lo hace:
+Se requiere un construir(Builder) encargado de la construccion de la consulta
+
+        // 1. Clase encargada de construir la consulta
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        // 2. definir el resultado de la consulta
+        CriteriaQuery<Pedido> myQuery = myBuilder.createQuery(Pedido.class);
+        // 3. Definir la tabla a la que se consultara
+        Root<Pedido> entidad = myQuery.from(Pedido.class);// trabaja con las clases
+        // 4. definimos las condiciones de la consulta
+        // cada condicion es un predicate que puede ser and u or
+        Predicate condicion = myBuilder.equal(entidad.get("numero"), numeroParametro);
+        // 5. definimos el select
+        myQuery.select(entidad).where(condicion);
+
+        // 6.ejecucion
+        TypedQuery<Pedido> query = this.entityManager.createQuery(myQuery);
+        Pedido p;
+        p = !query.getResultList().isEmpty() ? (Pedido) query.getResultList().get(0) : null;
+        return Optional.ofNullable(p);
+
+    
+

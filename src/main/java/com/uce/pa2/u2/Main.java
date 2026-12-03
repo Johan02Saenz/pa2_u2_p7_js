@@ -26,11 +26,11 @@ public class Main implements QuarkusApplication {
         p1.setProducto("Audifonos Soundcore q11i");
         p1.setPrecio(35.00);
         p1.setNumero("abcdfd");
-        
 
-       // System.out.println(this.pedidoService.buscarPorNumeroNamedNative("abcdfd").get().toString());
-        System.out.println("-----------------------------------------------------");
-        System.out.println(this.pedidoService.buscarPorProductoNamedNative("Audifonos Soundcore q11i").get().toString());
+        this.pedidoService.buscarTodosFiltros("abcdfd", "Audifonos", 30.0).forEach(System.out::println);
+        this.pedidoService.buscarTodosFiltros(null, "Audifonos", 30.0).forEach(System.out::println);
+        this.pedidoService.buscarTodosFiltros(null, null, 30.0).forEach(System.out::println);
+        this.pedidoService.buscarTodosFiltros(null, null, null).forEach(System.out::println);
         return 0;
     }
 

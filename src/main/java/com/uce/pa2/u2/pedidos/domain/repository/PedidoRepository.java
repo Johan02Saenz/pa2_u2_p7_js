@@ -31,6 +31,7 @@ public interface PedidoRepository {
 
     public Optional<Pedido> readByProductNamedNative(String product);
 
-    // public List<Pedido> readAllNative();
+    public Optional<Pedido> readByNumberCriteria(String numero);
+    public List<Pedido> readAllFiltros(String numero,String producto, Double precio);
 
 }
