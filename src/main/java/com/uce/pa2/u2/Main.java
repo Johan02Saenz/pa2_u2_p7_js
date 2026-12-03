@@ -42,57 +42,61 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
         System.out.println("[Main] Funciono");
-        /*
-         * Empleado empl = new Empleado();
-         * empl.setActivo(true);
-         * empl.setCargo("Administrativo");
-         * empl.setNombre("Alexis");
-         * empl.setTelefono("1234567890");
-         * this.empleadoService.guardar(empl);
-         * Empleado empl2 = this.empleadoService.buscarPorID(1);
-         * System.out.println("[Empleado encontrado]" + empl2.toString());
-         * empl2.setCargo("TI");
-         * this.empleadoService.actualizar(empl2);
-         * this.empleadoService.eliminar(1);
-         * 
-         * Cliente ct = new Cliente();
-         * ct.setDireccion("Calderon");
-         * ct.setEmail("ernesto@gmail.com");
-         * ct.setNombre("Ernesto");
-         * ct.setTelefono("12234567890");
-         * this.clienteService.guardar(ct);
-         * Cliente ct2 = this.clienteService.buscarPorID(1);
-         * System.out.println("[Cliente encontrado]"+ ct2.toString());
-         * ct2.setDireccion("Quito");
-         * this.clienteService.actualizar(ct2);
-         * this.clienteService.eliminar(1);
-         * 
-         * Categoria ctg = new Categoria();
-         * ctg.setActiva(true);
-         * ctg.setDescripcion("null");
-         * ctg.setNombre("Electronica");
-         * ctg.setOrden(2);
-         * this.categoriaService.guardar(ctg);
-         * Categoria ctg2 = this.categoriaService.buscarPorID(1);
-         * System.out.println("[Categoria encontrada]"+ctg2.toString());
-         * ctg2.setActiva(false);
-         * this.categoriaService.actualizar(ctg2);
-         * this.categoriaService.eliminar(1);
-         * Producto prd = new Producto();
-         * prd.setCategoriaId(3);
-         * prd.setNombre("Audifonos Soundcore q11i");
-         * prd.setStock(2);
-         * prd.setPrecio(35.00);
-         * this.productoService.guardar(prd);
-         * Producto prd2 = this.productoService.buscarPorID((long)1);
-         * System.out.println("[Producto encontrado]"+ prd2.toString());
-         * prd2.setPrecio(45.00);
-         * this.productoService.actualizar(prd2);
-         * prd = this.productoService.buscarPorID((long)1);
-         * System.out.println("[Producto actualizado]"+ prd.toString());
-         * this.productoService.eliminar((long)1);
-         */
+        System.out.println("------------------------------------------------------------------");
+        Empleado empl = new Empleado();
+        empl.setActivo(true);
+        empl.setCargo("Administrativo");
+        empl.setNombre("Alexis");
+        empl.setTelefono("1234567890");
+        this.empleadoService.guardar(empl);
+        Empleado empl2 = this.empleadoService.buscarPorID(1);
+        System.out.println("[Empleado encontrado]" + empl2.toString());
+        empl2.setCargo("TI");
+        this.empleadoService.actualizar(empl2);
+        this.empleadoService.eliminar(1);
 
+        System.out.println("------------------------------------------------------------------");
+        Cliente ct = new Cliente();
+        ct.setDireccion("Calderon");
+        ct.setEmail("ernesto@gmail.com");
+        ct.setNombre("Ernesto");
+        ct.setTelefono("12234567890");
+        this.clienteService.guardar(ct);
+        Cliente ct2 = this.clienteService.buscarPorID(1);
+        System.out.println("[Cliente encontrado]" + ct2.toString());
+        ct2.setDireccion("Quito");
+        this.clienteService.actualizar(ct2);
+        this.clienteService.eliminar(1);
+
+        System.out.println("------------------------------------------------------------------");
+        Categoria ctg = new Categoria();
+        ctg.setActiva(true);
+        ctg.setDescripcion("null");
+        ctg.setNombre("Electronica");
+        ctg.setOrden(2);
+        this.categoriaService.guardar(ctg);
+        Categoria ctg2 = this.categoriaService.buscarPorID(1);
+        System.out.println("[Categoria encontrada]" + ctg2.toString());
+        ctg2.setActiva(false);
+        this.categoriaService.actualizar(ctg2);
+        this.categoriaService.eliminar(1);
+
+        System.out.println("------------------------------------------------------------------");
+        Producto prd = new Producto();
+        prd.setCategoriaId(3);
+        prd.setNombre("Audifonos Soundcore q11i");
+        prd.setStock(2);
+        prd.setPrecio(35.00);
+        this.productoService.guardar(prd);
+        Producto prd2 = this.productoService.buscarPorID((long) 1);
+        System.out.println("[Producto encontrado]" + prd2.toString());
+        prd2.setPrecio(45.00);
+        this.productoService.actualizar(prd2);
+        prd = this.productoService.buscarPorID((long) 1);
+        System.out.println("[Producto actualizado]" + prd.toString());
+        this.productoService.eliminar((long) 1);
+
+        System.out.println("------------------------------------------------------------------");
         MetodoPago mt = new MetodoPago();
         mt.setActivo(true);
         mt.setComision(new BigDecimal(4));
