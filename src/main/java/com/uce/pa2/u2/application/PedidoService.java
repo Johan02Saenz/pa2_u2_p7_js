@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.uce.pa2.u2.pedidos.domain.model.Pedido;
+import com.uce.pa2.u2.pedidos.infraestructure.persistence.Interceptor.MedirTiempo;
 import com.uce.pa2.u2.pedidos.infraestructure.persistence.repository.PedidoRepositoryImpl;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -33,6 +34,7 @@ public class PedidoService {
         this.repo.delete(id);
     }
 
+    @MedirTiempo
     public Optional<Pedido> buscarPorNumero(String numero) {
         return this.repo.readByNumber(numero);
     }
@@ -48,7 +50,7 @@ public class PedidoService {
     public List<Pedido> buscarTodosNative() {
         return this.repo.readAllNative();
     }
-
+  @MedirTiempo
     public Optional<Pedido> buscarPorNumeroNamed(String numero) {
         return this.repo.readByNumberNamed(numero);
     }
@@ -57,6 +59,7 @@ public class PedidoService {
         return this.repo.readByProductNamed(producto);
     }
 
+  
     public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
         return this.repo.readByNumberNamedNative(numero);
     }
@@ -69,8 +72,8 @@ public class PedidoService {
         return this.repo.readByNumberCriteria(numero);
 
     }
-
-    public List<Pedido> buscarTodosFiltros (String numero, String producto, Double precio){
+  @MedirTiempo
+    public List<Pedido> buscarTodosFiltros(String numero, String producto, Double precio) {
         return this.repo.readAllFiltros(numero, producto, precio);
     }
 }

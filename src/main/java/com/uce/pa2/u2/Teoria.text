@@ -30,6 +30,8 @@ quarkus.hibernate-orm.log.sql=true
 quarkus.hibernate-orm.database.generation=drop-and-create
 -> con update: sincroniza con los cambios, no elimina nada como el anterior
 
+@Transational a todo repositorio implementados
+
 El paquete domain almacena a todo lo relacionados a la aplicacion o logica de negocios en terminos de datos 
 Los objetos y los mecanismo con los que se almacenan esos datos
 Model-> Objetos o entidades
