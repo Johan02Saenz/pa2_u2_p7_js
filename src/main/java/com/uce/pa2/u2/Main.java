@@ -1,6 +1,7 @@
 package com.uce.pa2.u2;
 
 import java.time.LocalDateTime;
+
 import com.uce.pa2.u2.application.PedidoService;
 import com.uce.pa2.u2.pedidos.domain.model.Pedido;
 
@@ -31,6 +32,8 @@ public class Main implements QuarkusApplication {
         this.pedidoService.buscarTodosFiltros(null, "Audifonos", 30.0).forEach(System.out::println);
         this.pedidoService.buscarTodosFiltros(null, null, 30.0).forEach(System.out::println);
         this.pedidoService.buscarTodosFiltros(null, null, null).forEach(System.out::println);
+
+        System.out.println("Test de subida");
         return 0;
     }
 
