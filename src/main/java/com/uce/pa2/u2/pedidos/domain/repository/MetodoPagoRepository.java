@@ -9,6 +9,7 @@ import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import io.quarkus.panache.common.Parameters;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class MetodoPagoRepository implements PanacheRepositoryBase<MetodoPago, Integer> {
@@ -35,5 +36,13 @@ public class MetodoPagoRepository implements PanacheRepositoryBase<MetodoPago, I
 
     public Optional<MetodoPago> readByNameNamed(String nombre) {
         return find("#MetodoPago.searchByName", Parameters.with("nombreVariable", nombre)).firstResultOptional();
+    }
+
+    public Optional<MetodoPago> readByNameNamedNative(String nombre) {
+        TypedQuery<MetodoPago> query = getEntityManager().createNamedQuery("MetodoPago.searchByNameNamedNative",
+                MetodoPago.class);
+        query.setParameter("nombreVariable", nombre);
+        List<MetodoPago> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
     }
 }

@@ -54,4 +54,8 @@ public class CategoriaService {
         return this.repo.readByNameNamed(nombre);
     }
 
+    public Optional<Categoria> buscarPorNombreNamedNative(String nombre) {
+        return this.repo.readByNameNamedNative(nombre);
+    }
+
 }

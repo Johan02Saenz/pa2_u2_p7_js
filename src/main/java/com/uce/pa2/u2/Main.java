@@ -82,27 +82,27 @@ public class Main implements QuarkusApplication {
                 mt.setNombre("Efectivo");
                 this.metodoPagosService.guardar(mt);
 
-                System.out.println("================ NAMED QUERY ================");
+                System.out.println("================ NAMED NATIVE QUERY ================");
 
-                System.out.println("[Cliente named] por nombre: "
-                                + this.clienteService.buscarPorNombreNamed("Ernesto").map(Cliente::getNombre)
+                System.out.println("[Cliente namedNative] por nombre: "
+                                + this.clienteService.buscarPorNombreNamedNative("Ernesto").map(Cliente::getNombre)
                                                 .orElse("No encontrado"));
 
-                System.out.println("[Empleado named] por nombre: "
-                                + this.empleadoService.buscarPorNombreNamed("Alexis").map(Empleado::getNombre)
+                System.out.println("[Empleado namedNative] por nombre: "
+                                + this.empleadoService.buscarPorNombreNamedNative("Alexis").map(Empleado::getNombre)
                                                 .orElse("No encontrado"));
 
-                System.out.println("[Categoria named] por nombre: "
-                                + this.categoriaService.buscarPorNombreNamed("Electronica").map(Categoria::getNombre)
-                                                .orElse("No encontrada"));
+                System.out.println("[Categoria namedNative] por nombre: "
+                                + this.categoriaService.buscarPorNombreNamedNative("Electronica")
+                                                .map(Categoria::getNombre).orElse("No encontrada"));
 
-                System.out.println("[Producto named] por nombre: "
-                                + this.productoService.buscarPorNombreNamed("Audifonos Soundcore q11i")
+                System.out.println("[Producto namedNative] por nombre: "
+                                + this.productoService.buscarPorNombreNamedNative("Audifonos Soundcore q11i")
                                                 .map(Producto::getNombre).orElse("No encontrado"));
 
-                System.out.println("[MetodoPago named] por nombre: "
-                                + this.metodoPagosService.buscarPorNombreNamed("Efectivo").map(MetodoPago::getNombre)
-                                                .orElse("No encontrado"));
+                System.out.println("[MetodoPago namedNative] por nombre: "
+                                + this.metodoPagosService.buscarPorNombreNamedNative("Efectivo")
+                                                .map(MetodoPago::getNombre).orElse("No encontrado"));
                 return 0;
         }
 

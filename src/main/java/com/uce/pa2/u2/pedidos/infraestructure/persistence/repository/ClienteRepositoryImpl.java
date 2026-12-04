@@ -76,4 +76,13 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         List<Cliente> lista = query.getResultList();
         return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
     }
+
+    @Override
+    public Optional<Cliente> readByNameNamedNative(String nombre) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.searchByNameNamedNative",
+                Cliente.class);
+        query.setParameter("nombreVariable", nombre);
+        List<Cliente> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
 }

@@ -3,6 +3,7 @@ package com.uce.pa2.u2.application;
 import java.util.List;
 import java.util.Optional;
 
+import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.model.MetodoPago;
 import com.uce.pa2.u2.pedidos.domain.model.Producto;
 import com.uce.pa2.u2.pedidos.domain.repository.ProductoRepository;
@@ -56,5 +57,9 @@ public class ProductoService {
 
     public Optional<Producto> buscarPorNombreNamed(String nombre) {
         return this.repo.readByNameNamed(nombre);
+    }
+
+    public Optional<Producto> buscarPorNombreNamedNative(String string) {
+        return this.repo.readByNameNamedNative(string);
     }
 }

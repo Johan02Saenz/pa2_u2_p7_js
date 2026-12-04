@@ -3,7 +3,6 @@ package com.uce.pa2.u2.pedidos.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
-import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.model.Empleado;
 import com.uce.pa2.u2.pedidos.domain.repository.EmpleadoRepository;
 
@@ -74,6 +73,15 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository {
     @Override
     public Optional<Empleado> readByNameNamed(String nombre) {
         TypedQuery<Empleado> query = this.entityManager.createNamedQuery("Empleado.searchByName", Empleado.class);
+        query.setParameter("nombreVariable", nombre);
+        List<Empleado> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
+    @Override
+    public Optional<Empleado> readByNameNamedNative(String nombre) {
+        TypedQuery<Empleado> query = this.entityManager.createNamedQuery("Empleado.searchByNameNamedNative",
+                Empleado.class);
         query.setParameter("nombreVariable", nombre);
         List<Empleado> lista = query.getResultList();
         return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));

@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -12,7 +13,8 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Clientes")
-@NamedQuery (name = "Cliente.searchByName", query = "SELECT c FROM Cliente c WHERE c.nombre = :nombreVariable")
+@NamedQuery(name = "Cliente.searchByName", query = "SELECT c FROM Cliente c WHERE c.nombre = :nombreVariable")
+@NamedNativeQuery(name = "Cliente.searchByNameNamedNative", query = "SELECT * FROM Clientes c WHERE c.clt_nombre = :nombreVariable", resultClass = Cliente.class)
 public class Cliente {
 
     @Id

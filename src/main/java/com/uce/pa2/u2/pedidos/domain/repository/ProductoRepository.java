@@ -9,6 +9,7 @@ import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import io.quarkus.panache.common.Parameters;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class ProductoRepository implements PanacheRepository<Producto> {
@@ -33,8 +34,17 @@ public class ProductoRepository implements PanacheRepository<Producto> {
         Query query = getEntityManager().createNativeQuery("SELECT * FROM Productos", Producto.class);
         return query.getResultList();
     }
+
     public Optional<Producto> readByNameNamed(String nombre) {
-    return find("#Producto.searchByName", Parameters.with("nombreVariable", nombre)).firstResultOptional();
-}
+        return find("#Producto.searchByName", Parameters.with("nombreVariable", nombre)).firstResultOptional();
+    }
+
+    public Optional<Producto> readByNameNamedNative(String nombre) {
+        TypedQuery<Producto> query = getEntityManager().createNamedQuery("Producto.searchByNameNamedNative",
+                Producto.class);
+        query.setParameter("nombreVariable", nombre);
+        List<Producto> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
 
 }

@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Optional;
 
 import com.uce.pa2.u2.pedidos.domain.model.Categoria;
-import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.repository.CategoriaRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -78,4 +77,12 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
         return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
     }
 
+    @Override
+    public Optional<Categoria> readByNameNamedNative(String nombre) {
+        TypedQuery<Categoria> query = this.entityManager.createNamedQuery("Categoria.searchByNameNamedNative",
+                Categoria.class);
+        query.setParameter("nombreVariable", nombre);
+        List<Categoria> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
 }

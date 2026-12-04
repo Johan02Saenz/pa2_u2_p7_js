@@ -24,4 +24,6 @@ public interface ClienteRepository {
 
     public Optional<Cliente> readByNameNamed(String nombre);
 
+    public Optional<Cliente> readByNameNamedNative(String nombre);
+
 }

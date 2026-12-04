@@ -3,7 +3,6 @@ package com.uce.pa2.u2.pedidos.domain.repository;
 import java.util.List;
 import java.util.Optional;
 
-import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.model.Empleado;
 
 public interface EmpleadoRepository {
@@ -25,5 +24,7 @@ public interface EmpleadoRepository {
     public List<Empleado> readAllNative();
 
     public Optional<Empleado> readByNameNamed(String nombre);
+
+    public Optional<Empleado> readByNameNamedNative(String nombre);
 
 }

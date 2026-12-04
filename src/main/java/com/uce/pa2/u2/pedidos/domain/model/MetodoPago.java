@@ -8,6 +8,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -15,6 +16,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "MetodoPagos")
 @NamedQuery(name = "MetodoPago.searchByName", query = "SELECT m FROM MetodoPago m WHERE m.nombre = :nombreVariable")
+@NamedNativeQuery(name = "MetodoPago.searchByNameNamedNative", query = "SELECT * FROM MetodoPagos m WHERE m.mtpg_nombre = :nombreVariable", resultClass = MetodoPago.class)
 public class MetodoPago extends PanacheEntityBase {
 
     @Id

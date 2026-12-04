@@ -54,4 +54,8 @@ public class ClienteService {
         return this.repo.readByNameNamed(nombre);
     }
 
+    public Optional<Cliente> buscarPorNombreNamedNative(String nombre) {
+        return this.repo.readByNameNamedNative(nombre);
+    }
+
 }
