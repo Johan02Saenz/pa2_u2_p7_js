@@ -1,16 +1,17 @@
 package com.uce.pa2.u2.pedidos.domain.model;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Productos")
+@NamedQuery(name = "Producto.searchByName", query = "SELECT p FROM Producto p WHERE p.nombre = :nombreVariable")
 public class Producto {
 
     @Id

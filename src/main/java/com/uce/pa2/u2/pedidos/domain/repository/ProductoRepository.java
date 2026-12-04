@@ -6,6 +6,7 @@ import java.util.Optional;
 import com.uce.pa2.u2.pedidos.domain.model.Producto;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import io.quarkus.panache.common.Parameters;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.Query;
 
@@ -32,5 +33,8 @@ public class ProductoRepository implements PanacheRepository<Producto> {
         Query query = getEntityManager().createNativeQuery("SELECT * FROM Productos", Producto.class);
         return query.getResultList();
     }
+    public Optional<Producto> readByNameNamed(String nombre) {
+    return find("#Producto.searchByName", Parameters.with("nombreVariable", nombre)).firstResultOptional();
+}
 
 }

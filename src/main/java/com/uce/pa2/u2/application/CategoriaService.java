@@ -49,4 +49,9 @@ public class CategoriaService {
     public List<Categoria> buscarTodosNative() {
         return this.repo.readAllNative();
     }
+
+    public Optional<Categoria> buscarPorNombreNamed(String nombre) {
+        return this.repo.readByNameNamed(nombre);
+    }
+
 }

@@ -42,11 +42,15 @@ public class EmpleadoService {
     }
 
     public Optional<Empleado> buscarPorNombreNative(String nombre) {
-    return this.repo.readByNameNative(nombre);
-}
+        return this.repo.readByNameNative(nombre);
+    }
 
-public List<Empleado> buscarTodosNative() {
-    return this.repo.readAllNative();
-}
+    public List<Empleado> buscarTodosNative() {
+        return this.repo.readAllNative();
+    }
+
+    public Optional<Empleado> buscarPorNombreNamed(String nombre) {
+        return this.repo.readByNameNamed(nombre);
+    }
 
 }

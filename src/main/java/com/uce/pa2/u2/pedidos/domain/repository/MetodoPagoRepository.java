@@ -6,6 +6,7 @@ import java.util.Optional;
 import com.uce.pa2.u2.pedidos.domain.model.MetodoPago;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
+import io.quarkus.panache.common.Parameters;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.Query;
 
@@ -30,5 +31,9 @@ public class MetodoPagoRepository implements PanacheRepositoryBase<MetodoPago, I
     public List<MetodoPago> readAllNative() {
         Query query = getEntityManager().createNativeQuery("SELECT * FROM MetodoPagos", MetodoPago.class);
         return query.getResultList();
+    }
+
+    public Optional<MetodoPago> readByNameNamed(String nombre) {
+        return find("#MetodoPago.searchByName", Parameters.with("nombreVariable", nombre)).firstResultOptional();
     }
 }

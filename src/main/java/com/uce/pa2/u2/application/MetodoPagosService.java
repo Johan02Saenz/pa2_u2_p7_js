@@ -53,5 +53,9 @@ public class MetodoPagosService {
     public List<MetodoPago> buscarTodosNative() {
         return this.repo.readAllNative();
     }
+    
+    public Optional<MetodoPago> buscarPorNombreNamed(String nombre) {
+     return this.repo.readByNameNamed(nombre);
+    }
 
 }

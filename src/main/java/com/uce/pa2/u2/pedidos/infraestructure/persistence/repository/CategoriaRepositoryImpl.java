@@ -70,4 +70,12 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
         return query.getResultList();
     }
 
+    @Override
+    public Optional<Categoria> readByNameNamed(String nombre) {
+        TypedQuery<Categoria> query = this.entityManager.createNamedQuery("Categoria.searchByName", Categoria.class);
+        query.setParameter("nombreVariable", nombre);
+        List<Categoria> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
 }

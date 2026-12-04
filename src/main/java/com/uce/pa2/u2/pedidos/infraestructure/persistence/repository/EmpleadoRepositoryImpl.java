@@ -71,4 +71,12 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository {
         return query.getResultList();
     }
 
+    @Override
+    public Optional<Empleado> readByNameNamed(String nombre) {
+        TypedQuery<Empleado> query = this.entityManager.createNamedQuery("Empleado.searchByName", Empleado.class);
+        query.setParameter("nombreVariable", nombre);
+        List<Empleado> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
 }

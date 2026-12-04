@@ -5,15 +5,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Categorias")
+@NamedQuery (name = "Categoria.searchByName", query = "SELECT c FROM Categoria c WHERE c.nombre = :nombreVariable")
 public class Categoria {
     @Id
     @SequenceGenerator(name = "categoria_seq", sequenceName = "categoria_seq", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "categoria_seq")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "categoria_seq")
     @Column(name = "ctg_id")
     private Integer id;
     @Column(name = "ctg_nombre")
@@ -28,8 +30,8 @@ public class Categoria {
     public Categoria() {
     }
 
-    public Categoria( String nombre, String descripcion, Boolean activa, Integer orden) {
-        
+    public Categoria(String nombre, String descripcion, Boolean activa, Integer orden) {
+
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.activa = activa;
