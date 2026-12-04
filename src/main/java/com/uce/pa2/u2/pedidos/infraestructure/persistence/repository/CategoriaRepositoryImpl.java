@@ -1,11 +1,15 @@
 package com.uce.pa2.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import com.uce.pa2.u2.pedidos.domain.model.Categoria;
 import com.uce.pa2.u2.pedidos.domain.repository.CategoriaRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class CategoriaRepositoryImpl implements CategoriaRepository {
@@ -30,6 +34,23 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     @Override
     public void delete(Integer id) {
         this.entityManager.remove(this.read(id));
+    }
+
+    @Override
+    public Optional<Categoria> readByName(String name) {
+        TypedQuery<Categoria> query = this.entityManager
+                .createQuery("select ct from Categoria ct where nombre =:categoriaV", Categoria.class);
+        query.setParameter("categoriaV", name);
+        Categoria ct = null;
+        ct = !query.getResultList().isEmpty() ? query.getResultList().get(0) : null;
+        return Optional.ofNullable(ct);
+    }
+
+    @Override
+    public List<Categoria> readAll() {
+        TypedQuery<Categoria> query = this.entityManager
+                .createQuery("select ct from Categoria ct ", Categoria.class);
+        return query.getResultList();
     }
 
 }

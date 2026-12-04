@@ -1,5 +1,8 @@
 package com.uce.pa2.u2.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import com.uce.pa2.u2.pedidos.domain.model.Producto;
 import com.uce.pa2.u2.pedidos.domain.repository.ProductoRepository;
 
@@ -32,6 +35,14 @@ public class ProductoService {
 
     public void eliminar(Long id) {
         this.repo.deleteById(id);
+    }
+
+    public Optional<Producto> buscarPorNombre(String nombre) {
+        return this.repo.readByName(nombre);
+    }
+
+    public List<Producto> buscarTodos() {
+        return this.repo.readAll();
     }
 
 }

@@ -2,6 +2,8 @@ package com.uce.pa2.u2;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import java.util.Locale.Category;
 
 import com.uce.pa2.u2.application.CategoriaService;
@@ -49,11 +51,6 @@ public class Main implements QuarkusApplication {
         empl.setNombre("Alexis");
         empl.setTelefono("1234567890");
         this.empleadoService.guardar(empl);
-        Empleado empl2 = this.empleadoService.buscarPorID(1);
-        System.out.println("[Empleado encontrado]" + empl2.toString());
-        empl2.setCargo("TI");
-        this.empleadoService.actualizar(empl2);
-        this.empleadoService.eliminar(1);
 
         System.out.println("------------------------------------------------------------------");
         Cliente ct = new Cliente();
@@ -62,11 +59,6 @@ public class Main implements QuarkusApplication {
         ct.setNombre("Ernesto");
         ct.setTelefono("12234567890");
         this.clienteService.guardar(ct);
-        Cliente ct2 = this.clienteService.buscarPorID(1);
-        System.out.println("[Cliente encontrado]" + ct2.toString());
-        ct2.setDireccion("Quito");
-        this.clienteService.actualizar(ct2);
-        this.clienteService.eliminar(1);
 
         System.out.println("------------------------------------------------------------------");
         Categoria ctg = new Categoria();
@@ -75,11 +67,6 @@ public class Main implements QuarkusApplication {
         ctg.setNombre("Electronica");
         ctg.setOrden(2);
         this.categoriaService.guardar(ctg);
-        Categoria ctg2 = this.categoriaService.buscarPorID(1);
-        System.out.println("[Categoria encontrada]" + ctg2.toString());
-        ctg2.setActiva(false);
-        this.categoriaService.actualizar(ctg2);
-        this.categoriaService.eliminar(1);
 
         System.out.println("------------------------------------------------------------------");
         Producto prd = new Producto();
@@ -88,13 +75,6 @@ public class Main implements QuarkusApplication {
         prd.setStock(2);
         prd.setPrecio(35.00);
         this.productoService.guardar(prd);
-        Producto prd2 = this.productoService.buscarPorID((long) 1);
-        System.out.println("[Producto encontrado]" + prd2.toString());
-        prd2.setPrecio(45.00);
-        this.productoService.actualizar(prd2);
-        prd = this.productoService.buscarPorID((long) 1);
-        System.out.println("[Producto actualizado]" + prd.toString());
-        this.productoService.eliminar((long) 1);
 
         System.out.println("------------------------------------------------------------------");
         MetodoPago mt = new MetodoPago();
@@ -103,14 +83,56 @@ public class Main implements QuarkusApplication {
         mt.setDescripcion("Descripcion");
         mt.setNombre("Efectivo");
         this.metodoPagosService.guardar(mt);
-        MetodoPago mt2 = this.metodoPagosService.buscarPorID(1);
-        System.out.println("[MEtodo Pago encontrado]" + mt2.toString());
-        mt2.setDescripcion("Descripcion del pago");
-        this.metodoPagosService.actualizar(mt2);
-        mt = this.metodoPagosService.buscarPorID(1);
-        System.out.println("[MEtodo Pago actualizado]" + mt.toString());
-        this.metodoPagosService.eliminar(1);
 
+        System.out.println("================ JPQL ================");
+
+        // Cliente
+        Optional<Cliente> cliente = this.clienteService.buscarPorNombre("Ernesto");
+        cliente.ifPresentOrElse(
+                c -> System.out.println("[Cliente JPQL] " + c.getId() + " - " + c.getNombre() + " - " + c.getEmail()),
+                () -> System.out.println("[Cliente JPQL] No encontrado"));
+        List<Cliente> clientes = this.clienteService.buscarTodos();
+        System.out.println("[Cliente JPQL] Total: " + clientes.size());
+        clientes.forEach(c -> System.out.println("   " + c.getId() + " - " + c.getNombre()));
+
+        // Empleado
+        Optional<Empleado> empleado = this.empleadoService.buscarPorNombre("Alexis");
+        empleado.ifPresentOrElse(
+                e -> System.out.println("[Empleado JPQL] " + e.getId() + " - " + e.getNombre() + " - " + e.getCargo()),
+                () -> System.out.println("[Empleado JPQL] No encontrado"));
+        List<Empleado> empleados = this.empleadoService.buscarTodos();
+        System.out.println("[Empleado JPQL] Total: " + empleados.size());
+        empleados.forEach(e -> System.out.println("   " + e.getId() + " - " + e.getNombre()));
+
+        // Categoria
+        Optional<Categoria> categoria = this.categoriaService.buscarPorNombre("Electronica");
+        categoria.ifPresentOrElse(
+                c -> System.out
+                        .println("[Categoria JPQL] " + c.getId() + " - " + c.getNombre() + " - orden " + c.getOrden()),
+                () -> System.out.println("[Categoria JPQL] No encontrada"));
+        List<Categoria> categorias = this.categoriaService.buscarTodos();
+        System.out.println("[Categoria JPQL] Total: " + categorias.size());
+        categorias.forEach(c -> System.out.println("   " + c.getId() + " - " + c.getNombre()));
+
+        // Producto (Panache)
+        Optional<Producto> producto = this.productoService.buscarPorNombre("Audifonos Soundcore q11i");
+        producto.ifPresentOrElse(
+                p -> System.out
+                        .println("[Producto JPQL] " + p.getId() + " - " + p.getNombre() + " - $" + p.getPrecio()),
+                () -> System.out.println("[Producto JPQL] No encontrado"));
+        List<Producto> productos = this.productoService.buscarTodos();
+        System.out.println("[Producto JPQL] Total: " + productos.size());
+        productos.forEach(p -> System.out.println("   " + p.getId() + " - " + p.getNombre()));
+
+        // MetodoPago (Panache)
+        Optional<MetodoPago> metodo = this.metodoPagosService.buscarPorNombre("Efectivo");
+        metodo.ifPresentOrElse(
+                m -> System.out.println(
+                        "[MetodoPago JPQL] " + m.getId() + " - " + m.getNombre() + " - comision " + m.getComision()),
+                () -> System.out.println("[MetodoPago JPQL] No encontrado"));
+        List<MetodoPago> metodos = this.metodoPagosService.buscarTodos();
+        System.out.println("[MetodoPago JPQL] Total: " + metodos.size());
+        metodos.forEach(m -> System.out.println("   " + m.getId() + " - " + m.getNombre()));
         return 0;
     }
 

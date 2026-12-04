@@ -1,11 +1,15 @@
 package com.uce.pa2.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.repository.ClienteRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class ClienteRepositoryImpl implements ClienteRepository {
@@ -30,6 +34,23 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     @Override
     public void delete(Integer id) {
         this.entityManager.remove(this.read(id));
+    }
+
+    @Override
+    public Optional<Cliente> readByName(String nombre) {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("select ct from Cliente ct where nombre =:clienteV", Cliente.class);
+        query.setParameter("clienteV", nombre);
+        Cliente ct = null;
+        ct = !query.getResultList().isEmpty() ? query.getResultList().get(0) : null;
+        return Optional.ofNullable(ct);
+    }
+
+    @Override
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("select ct from Cliente ct ", Cliente.class);
+        return query.getResultList();
     }
 
 }

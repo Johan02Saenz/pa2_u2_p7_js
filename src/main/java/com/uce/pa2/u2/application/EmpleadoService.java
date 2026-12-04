@@ -1,5 +1,8 @@
 package com.uce.pa2.u2.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import com.uce.pa2.u2.pedidos.domain.model.Empleado;
 import com.uce.pa2.u2.pedidos.infraestructure.persistence.repository.EmpleadoRepositoryImpl;
 
@@ -27,6 +30,14 @@ public class EmpleadoService {
 
     public void eliminar(Integer id) {
         this.repo.delete(id);
+    }
+
+    public Optional<Empleado> buscarPorNombre(String nombre) {
+        return this.repo.readByName(nombre);
+    }
+
+    public List<Empleado> buscarTodos() {
+        return this.repo.readAll();
     }
 
 }
