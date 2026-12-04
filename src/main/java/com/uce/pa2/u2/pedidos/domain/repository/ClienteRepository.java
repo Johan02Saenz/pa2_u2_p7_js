@@ -18,4 +18,8 @@ public interface ClienteRepository {
 
     public List<Cliente> readAll();
 
+    public Optional<Cliente> readByNameNative(String nombre);
+
+    public List<Cliente> readAllNative();
+
 }

@@ -84,54 +84,55 @@ public class Main implements QuarkusApplication {
         mt.setNombre("Efectivo");
         this.metodoPagosService.guardar(mt);
 
-        System.out.println("================ JPQL ================");
+        System.out.println("================ NATIVE QUERY ================");
 
         // Cliente
-        Optional<Cliente> cliente = this.clienteService.buscarPorNombre("Ernesto");
-        cliente.ifPresentOrElse(
-                c -> System.out.println("[Cliente JPQL] " + c.getId() + " - " + c.getNombre() + " - " + c.getEmail()),
-                () -> System.out.println("[Cliente JPQL] No encontrado"));
-        List<Cliente> clientes = this.clienteService.buscarTodos();
-        System.out.println("[Cliente JPQL] Total: " + clientes.size());
+        Optional<Cliente> clienteNat = this.clienteService.buscarPorNombreNative("Ernesto");
+        clienteNat.ifPresentOrElse(
+                c -> System.out.println("[Cliente native] " + c.getId() + " - " + c.getNombre() + " - " + c.getEmail()),
+                () -> System.out.println("[Cliente native] No encontrado"));
+        List<Cliente> clientes = this.clienteService.buscarTodosNative();
+        System.out.println("[Cliente native] Total: " + clientes.size());
         clientes.forEach(c -> System.out.println("   " + c.getId() + " - " + c.getNombre()));
 
         // Empleado
-        Optional<Empleado> empleado = this.empleadoService.buscarPorNombre("Alexis");
-        empleado.ifPresentOrElse(
-                e -> System.out.println("[Empleado JPQL] " + e.getId() + " - " + e.getNombre() + " - " + e.getCargo()),
-                () -> System.out.println("[Empleado JPQL] No encontrado"));
-        List<Empleado> empleados = this.empleadoService.buscarTodos();
-        System.out.println("[Empleado JPQL] Total: " + empleados.size());
+        Optional<Empleado> empleadoNat = this.empleadoService.buscarPorNombreNative("Alexis");
+        empleadoNat.ifPresentOrElse(
+                e -> System.out
+                        .println("[Empleado native] " + e.getId() + " - " + e.getNombre() + " - " + e.getCargo()),
+                () -> System.out.println("[Empleado native] No encontrado"));
+        List<Empleado> empleados = this.empleadoService.buscarTodosNative();
+        System.out.println("[Empleado native] Total: " + empleados.size());
         empleados.forEach(e -> System.out.println("   " + e.getId() + " - " + e.getNombre()));
 
         // Categoria
-        Optional<Categoria> categoria = this.categoriaService.buscarPorNombre("Electronica");
-        categoria.ifPresentOrElse(
-                c -> System.out
-                        .println("[Categoria JPQL] " + c.getId() + " - " + c.getNombre() + " - orden " + c.getOrden()),
-                () -> System.out.println("[Categoria JPQL] No encontrada"));
-        List<Categoria> categorias = this.categoriaService.buscarTodos();
-        System.out.println("[Categoria JPQL] Total: " + categorias.size());
+        Optional<Categoria> categoriaNat = this.categoriaService.buscarPorNombreNative("Electronica");
+        categoriaNat.ifPresentOrElse(
+                c -> System.out.println(
+                        "[Categoria native] " + c.getId() + " - " + c.getNombre() + " - orden " + c.getOrden()),
+                () -> System.out.println("[Categoria native] No encontrada"));
+        List<Categoria> categorias = this.categoriaService.buscarTodosNative();
+        System.out.println("[Categoria native] Total: " + categorias.size());
         categorias.forEach(c -> System.out.println("   " + c.getId() + " - " + c.getNombre()));
 
         // Producto (Panache)
-        Optional<Producto> producto = this.productoService.buscarPorNombre("Audifonos Soundcore q11i");
-        producto.ifPresentOrElse(
+        Optional<Producto> productoNat = this.productoService.buscarPorNombreNative("Audifonos Soundcore q11i");
+        productoNat.ifPresentOrElse(
                 p -> System.out
-                        .println("[Producto JPQL] " + p.getId() + " - " + p.getNombre() + " - $" + p.getPrecio()),
-                () -> System.out.println("[Producto JPQL] No encontrado"));
-        List<Producto> productos = this.productoService.buscarTodos();
-        System.out.println("[Producto JPQL] Total: " + productos.size());
+                        .println("[Producto native] " + p.getId() + " - " + p.getNombre() + " - $" + p.getPrecio()),
+                () -> System.out.println("[Producto native] No encontrado"));
+        List<Producto> productos = this.productoService.buscarTodosNative();
+        System.out.println("[Producto native] Total: " + productos.size());
         productos.forEach(p -> System.out.println("   " + p.getId() + " - " + p.getNombre()));
 
         // MetodoPago (Panache)
-        Optional<MetodoPago> metodo = this.metodoPagosService.buscarPorNombre("Efectivo");
-        metodo.ifPresentOrElse(
+        Optional<MetodoPago> metodoNat = this.metodoPagosService.buscarPorNombreNative("Efectivo");
+        metodoNat.ifPresentOrElse(
                 m -> System.out.println(
-                        "[MetodoPago JPQL] " + m.getId() + " - " + m.getNombre() + " - comision " + m.getComision()),
-                () -> System.out.println("[MetodoPago JPQL] No encontrado"));
-        List<MetodoPago> metodos = this.metodoPagosService.buscarTodos();
-        System.out.println("[MetodoPago JPQL] Total: " + metodos.size());
+                        "[MetodoPago native] " + m.getId() + " - " + m.getNombre() + " - comision " + m.getComision()),
+                () -> System.out.println("[MetodoPago native] No encontrado"));
+        List<MetodoPago> metodos = this.metodoPagosService.buscarTodosNative();
+        System.out.println("[MetodoPago native] Total: " + metodos.size());
         metodos.forEach(m -> System.out.println("   " + m.getId() + " - " + m.getNombre()));
         return 0;
     }

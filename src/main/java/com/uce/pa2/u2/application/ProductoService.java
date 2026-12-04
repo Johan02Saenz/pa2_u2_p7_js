@@ -45,4 +45,11 @@ public class ProductoService {
         return this.repo.readAll();
     }
 
+    public Optional<Producto> buscarPorNombreNative(String string) {
+       return this.repo.readByNameNative(string);
+    }
+
+    public List<Producto> buscarTodosNative() {
+        return this.repo.readAllNative();
+    }
 }

@@ -4,11 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 import com.uce.pa2.u2.pedidos.domain.model.Categoria;
+import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.repository.CategoriaRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -50,6 +52,21 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     public List<Categoria> readAll() {
         TypedQuery<Categoria> query = this.entityManager
                 .createQuery("select ct from Categoria ct ", Categoria.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Categoria> readByNameNative(String nombre) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM Categorias c WHERE c.ctg_nombre = :nombreV", Categoria.class);
+        query.setParameter("nombreV", nombre);
+        List<Categoria> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
+    @Override
+    public List<Categoria> readAllNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM Categorias", Categoria.class);
         return query.getResultList();
     }
 

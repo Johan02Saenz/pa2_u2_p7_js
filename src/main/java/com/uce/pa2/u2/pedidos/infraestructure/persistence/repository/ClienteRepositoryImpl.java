@@ -9,6 +9,7 @@ import com.uce.pa2.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -50,6 +51,21 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     public List<Cliente> readAll() {
         TypedQuery<Cliente> query = this.entityManager
                 .createQuery("select ct from Cliente ct ", Cliente.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Cliente> readByNameNative(String nombre) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM Clientes c WHERE c.clt_nombre = :nombreV", Cliente.class);
+        query.setParameter("nombreV", nombre);
+        List<Cliente> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
+    @Override
+    public List<Cliente> readAllNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM Clientes", Cliente.class);
         return query.getResultList();
     }
 

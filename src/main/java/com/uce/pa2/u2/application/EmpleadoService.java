@@ -3,6 +3,7 @@ package com.uce.pa2.u2.application;
 import java.util.List;
 import java.util.Optional;
 
+import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.model.Empleado;
 import com.uce.pa2.u2.pedidos.infraestructure.persistence.repository.EmpleadoRepositoryImpl;
 
@@ -39,5 +40,13 @@ public class EmpleadoService {
     public List<Empleado> buscarTodos() {
         return this.repo.readAll();
     }
+
+    public Optional<Empleado> buscarPorNombreNative(String nombre) {
+    return this.repo.readByNameNative(nombre);
+}
+
+public List<Empleado> buscarTodosNative() {
+    return this.repo.readAllNative();
+}
 
 }

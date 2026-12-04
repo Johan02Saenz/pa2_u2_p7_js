@@ -3,12 +3,14 @@ package com.uce.pa2.u2.pedidos.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
+import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.domain.model.Empleado;
 import com.uce.pa2.u2.pedidos.domain.repository.EmpleadoRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -51,6 +53,21 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository {
     public List<Empleado> readAll() {
         TypedQuery<Empleado> query = this.entityManager
                 .createQuery("select ct from Empleado ct ", Empleado.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Empleado> readByNameNative(String nombre) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM Empleados c WHERE c.empl_nombre = :nombreV", Empleado.class);
+        query.setParameter("nombreV", nombre);
+        List<Empleado> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
+    @Override
+    public List<Empleado> readAllNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM Empleados", Empleado.class);
         return query.getResultList();
     }
 

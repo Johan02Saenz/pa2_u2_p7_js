@@ -39,6 +39,15 @@ public class ClienteService {
 
     public List<Cliente> buscarTodos() {
         return this.repo.readAll();
+
+    }
+
+    public Optional<Cliente> buscarPorNombreNative(String nombre) {
+        return this.repo.readByNameNative(nombre);
+    }
+
+    public List<Cliente> buscarTodosNative() {
+        return this.repo.readAllNative();
     }
 
 }

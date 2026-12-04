@@ -7,6 +7,7 @@ import com.uce.pa2.u2.pedidos.domain.model.Producto;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.Query;
 
 @ApplicationScoped
 public class ProductoRepository implements PanacheRepository<Producto> {
@@ -17,6 +18,19 @@ public class ProductoRepository implements PanacheRepository<Producto> {
 
     public List<Producto> readAll() {
         return listAll();
+    }
+
+    public Optional<Producto> readByNameNative(String nombre) {
+        Query query = getEntityManager().createNativeQuery(
+                "SELECT * FROM Productos p WHERE p.prdt_nombre = :nombreV", Producto.class);
+        query.setParameter("nombreV", nombre);
+        List<Producto> lista = query.getResultList();
+        return lista.isEmpty() ? Optional.empty() : Optional.of(lista.get(0));
+    }
+
+    public List<Producto> readAllNative() {
+        Query query = getEntityManager().createNativeQuery("SELECT * FROM Productos", Producto.class);
+        return query.getResultList();
     }
 
 }

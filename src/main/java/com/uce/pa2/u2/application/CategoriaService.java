@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.uce.pa2.u2.pedidos.domain.model.Categoria;
+import com.uce.pa2.u2.pedidos.domain.model.Cliente;
 import com.uce.pa2.u2.pedidos.infraestructure.persistence.repository.CategoriaRepositoryImpl;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -41,4 +42,11 @@ public class CategoriaService {
         return this.repo.readAll();
     }
 
+    public Optional<Categoria> buscarPorNombreNative(String nombre) {
+        return this.repo.readByNameNative(nombre);
+    }
+
+    public List<Categoria> buscarTodosNative() {
+        return this.repo.readAllNative();
+    }
 }

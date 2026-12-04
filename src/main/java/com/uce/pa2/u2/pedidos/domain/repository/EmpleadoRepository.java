@@ -20,4 +20,8 @@ public interface EmpleadoRepository {
 
     public List<Empleado> readAll();
 
+    public Optional<Empleado> readByNameNative(String nombre);
+
+    public List<Empleado> readAllNative();
+
 }
